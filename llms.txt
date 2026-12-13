@@ -6,6 +6,6 @@
 
 Generate Python, Node.js, Go or PHP clients. Switch the endpoint to see how the request body changes. Examples read MODB_API_KEY from the environment.
 
-[Tool](https://modb-api.github.io/ai-api-code-generator/) · [ModbAPI](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-api-code-generator&utm_content=llms)
+[Tool](https://kit.modbapi.com/ai-api-code-generator/) · [ModbAPI](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-api-code-generator&utm_content=llms)
 
-[模型指南](https://modb-api.github.io/ai-model-guide/) · [Codex Auto Review 和 Kimi Code：如何验收审查意见？](https://modb-api.github.io/ai-model-guide/guide-code-review.html) · [codex-auto-review](https://modb-api.github.io/ai-model-guide/codex-auto-review.html) · [kimi-k2.7-code](https://modb-api.github.io/ai-model-guide/kimi-k2.7-code.html) · [API 请求组装台](https://modb-api.github.io/ai-api-playground/) · [AI API 错误排查手册](https://modb-api.github.io/ai-api-error-guide/)
+[模型指南](https://guide.modbapi.com/) · [Codex Auto Review 和 Kimi Code：如何验收审查意见？](https://guide.modbapi.com/guide-code-review.html) · [codex-auto-review](https://guide.modbapi.com/codex-auto-review.html) · [kimi-k2.7-code](https://guide.modbapi.com/kimi-k2.7-code.html) · [API 请求组装台](https://kit.modbapi.com/ai-api-playground/) · [AI API 错误排查手册](https://kit.modbapi.com/ai-api-error-guide/)

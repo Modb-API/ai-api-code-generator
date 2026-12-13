@@ -2,7 +2,7 @@
 
 生成 Python、Node.js、Go、PHP 调用代码，支持两种接口和自定义模型 ID。
 
-[打开工具](https://modb-api.github.io/ai-api-code-generator/) · [English](README.en.md) · [ModbAPI 模型和价格](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-api-code-generator&utm_content=readme)
+[打开工具](https://kit.modbapi.com/ai-api-code-generator/) · [English](README.en.md) · [ModbAPI 模型和价格](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-api-code-generator&utm_content=readme)
 
 ## 示例
 
@@ -16,4 +16,4 @@
 
 ## 配套资源
 
-[模型指南](https://modb-api.github.io/ai-model-guide/) · [Codex Auto Review 和 Kimi Code：如何验收审查意见？](https://modb-api.github.io/ai-model-guide/guide-code-review.html) · [codex-auto-review](https://modb-api.github.io/ai-model-guide/codex-auto-review.html) · [kimi-k2.7-code](https://modb-api.github.io/ai-model-guide/kimi-k2.7-code.html) · [API 请求组装台](https://modb-api.github.io/ai-api-playground/) · [AI API 错误排查手册](https://modb-api.github.io/ai-api-error-guide/)
+[模型指南](https://guide.modbapi.com/) · [Codex Auto Review 和 Kimi Code：如何验收审查意见？](https://guide.modbapi.com/guide-code-review.html) · [codex-auto-review](https://guide.modbapi.com/codex-auto-review.html) · [kimi-k2.7-code](https://guide.modbapi.com/kimi-k2.7-code.html) · [API 请求组装台](https://kit.modbapi.com/ai-api-playground/) · [AI API 错误排查手册](https://kit.modbapi.com/ai-api-error-guide/)
