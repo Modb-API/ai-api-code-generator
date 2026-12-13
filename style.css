@@ -1,0 +1,196 @@
+:root {
+  --accent: #b2f2c7;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  color: #163330;
+  background: #f6f6f0;
+  font:
+    16px/1.7 system-ui,
+    sans-serif;
+}
+main {
+  max-width: 1170px;
+  margin: auto;
+  padding: 0 5vw 3rem;
+}
+nav,
+footer,
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+nav,
+footer {
+  padding: 1.35rem 0;
+  border-bottom: 1px solid #ccd4cc;
+}
+nav a {
+  text-decoration: none;
+}
+b {
+  display: inline-grid;
+  place-items: center;
+  background: #163330;
+  color: var(--accent);
+  width: 2rem;
+  height: 2rem;
+  border-radius: 9px;
+  margin-right: 0.5rem;
+}
+a {
+  color: #16554c;
+  text-underline-offset: 4px;
+}
+header {
+  margin: 2.5rem 0 1.8rem;
+}
+small {
+  letter-spacing: 0.13em;
+  font-weight: 700;
+}
+header small {
+  background: var(--accent);
+  padding: 0.3em 0.6em;
+  border-radius: 5px;
+  font-size: 0.75rem;
+}
+h1 {
+  font-size: clamp(1.8rem, 4vw, 3.05rem);
+  letter-spacing: -0.035em;
+  line-height: 1.2;
+  margin: 0.45em 0 0.25em;
+}
+p {
+  margin: 0.65rem 0;
+}
+h2 {
+  font-size: 1.2rem;
+  margin: 0.7rem 0;
+}
+section,
+article {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.18fr);
+  gap: 1.4rem;
+}
+form {
+  display: grid;
+  gap: 1rem;
+}
+label {
+  display: block;
+  min-width: 0;
+  font-size: 0.91rem;
+  font-weight: 600;
+}
+textarea,
+input,
+select,
+button {
+  max-width: 100%;
+  font: inherit;
+  font-weight: 400;
+  background: white;
+  color: inherit;
+  border: 1px solid #bccfc7;
+  padding: 0.65rem 0.85rem;
+  border-radius: 9px;
+}
+textarea,
+input,
+select {
+  margin-top: 0.35rem;
+  width: 100%;
+  display: block;
+  font-size: 1rem;
+}
+textarea {
+  resize: vertical;
+}
+button {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+button:disabled {
+  opacity: 0.55;
+}
+button:hover {
+  background: #e6f7ed;
+  color: #183632;
+}
+aside {
+  background: #163330;
+  color: white;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border-radius: 22px;
+  overflow-wrap: anywhere;
+}
+aside button {
+  background: var(--accent);
+  color: #163330;
+  border: none;
+}
+aside h2 {
+  font-size: 1.45rem;
+  color: var(--accent);
+  line-height: 1.45;
+  margin: 1.2rem 0;
+}
+aside p {
+  color: #c8dcd4;
+  font-size: 0.9rem;
+  white-space: pre-wrap;
+}
+pre {
+  white-space: pre-wrap;
+  max-height: 420px;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  font:
+    0.92rem/1.8 ui-monospace,
+    monospace;
+}
+article {
+  padding: 1.75rem 0;
+  margin-top: 2rem;
+  border-block: 1px solid #ccd4cc;
+  margin-bottom: 2rem;
+  gap: 2rem;
+}
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem 1.2rem;
+}
+.links a {
+  overflow-wrap: anywhere;
+}
+footer {
+  border-top: 1px solid #ccd4cc;
+  border-bottom: none;
+  margin-top: 2.4rem;
+  font-size: 0.92rem;
+}
+@media (max-width: 750px) {
+  section,
+  article {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  article {
+    gap: 0.5rem;
+  }
+  header {
+    margin-top: 1.6rem;
+  }
+  aside {
+    border-radius: 16px;
+  }
+}

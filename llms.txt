@@ -1,0 +1,11 @@
+# 多语言 API 代码生成器 / API code generator
+
+> 生成 Python、Node.js、Go、PHP 调用代码，支持两种接口和自定义模型 ID。
+
+先选 Python 和 Chat Completions，检查 messages 字段。改用 Responses 后路径变为 /v1/responses，正文改为 input。
+
+Generate Python, Node.js, Go or PHP clients. Switch the endpoint to see how the request body changes. Examples read MODB_API_KEY from the environment.
+
+[Tool](https://modb-api.github.io/ai-api-code-generator/) · [ModbAPI](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-api-code-generator&utm_content=llms)
+
+[模型指南](https://modb-api.github.io/ai-model-guide/) · [Codex Auto Review 和 Kimi Code：如何验收审查意见？](https://modb-api.github.io/ai-model-guide/guide-code-review.html) · [codex-auto-review](https://modb-api.github.io/ai-model-guide/codex-auto-review.html) · [kimi-k2.7-code](https://modb-api.github.io/ai-model-guide/kimi-k2.7-code.html) · [API 请求组装台](https://modb-api.github.io/ai-api-playground/) · [AI API 错误排查手册](https://modb-api.github.io/ai-api-error-guide/)
