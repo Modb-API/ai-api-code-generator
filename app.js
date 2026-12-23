@@ -17,7 +17,23 @@ function chooseModels() {
   );
 }
 inputs[1].oninput = chooseModels;
+// Accept a closed pair of public catalog values, never a prompt, key or URL.
+const preset = new URLSearchParams(location.hash.slice(1, 256));
+const protocol = preset.get("protocol");
+const model = preset.get("model");
+const supported =
+  location.hash.length <= 256 &&
+  preset.size === 2 &&
+  Object.hasOwn(catalog.models, protocol) &&
+  catalog.models[protocol].includes(model);
+if (supported) inputs[1].value = protocol;
 chooseModels();
+if (supported) $("model").value = model;
+if (location.hash && !supported) {
+  $("preset").textContent =
+    "未识别配置链接，已恢复默认示例，请重新核对接口和模型。";
+  $("preset").hidden = false;
+}
 async function compute([a, b, c, d]) {
   if (!catalog.models[b]?.includes(c))
     throw Error("该模型没有对应的路径记录。");
@@ -106,24 +122,41 @@ async function render() {
     $("headline").textContent = title;
     $("output").textContent = result;
     $("tip").textContent = note;
-    $("copy").disabled = false;
+    $("copy").disabled = $("download").disabled = false;
   } catch (error) {
     if (run !== sequence) return;
     $("headline").textContent = "请检查输入";
     $("output").textContent = error.message;
     $("tip").textContent = "";
-    $("copy").disabled = true;
+    $("copy").disabled = $("download").disabled = true;
   }
 }
-form.addEventListener("input", render);
+form.addEventListener("input", () => {
+  $("preset").hidden = true;
+  render();
+});
 form.addEventListener("reset", () =>
   setTimeout(() => {
+    $("preset").hidden = true;
     $("model").replaceChildren();
     chooseModels();
     render();
   }),
 );
 form.addEventListener("submit", (event) => event.preventDefault());
+$("download").onclick = () => {
+  const extension = { Python: "py", "Node.js": "mjs", Go: "go", PHP: "php" }[
+    inputs[0].value
+  ];
+  const file = new Blob([$("output").textContent + "\n"], {
+    type: "text/plain;charset=utf-8",
+  });
+  const link = document.createElement("a");
+  link.download = "modbapi-example." + extension;
+  link.href = URL.createObjectURL(file);
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 2000);
+};
 $("copy").onclick = async () => {
   try {
     await navigator.clipboard.writeText($("output").textContent);

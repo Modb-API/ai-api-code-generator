@@ -91,7 +91,8 @@
         </p>
       </header>
       <section>
-        <form>
+        <form autocomplete="off">
+          <p id="preset" role="status" hidden></p>
           <label
             >语言<select>
               <option>Python</option>
@@ -118,10 +119,12 @@
         </form>
         <aside>
           <div class="actions">
-            <small>结果预览</small><button id="copy">复制结果</button>
+            <small>结果预览</small>
+            <button id="copy" disabled>复制结果</button>
+            <button id="download" disabled>下载代码</button>
           </div>
           <h2 id="headline" aria-live="polite"></h2>
-          <pre id="output"></pre>
+          <pre id="output" tabindex="0"></pre>
           <p id="tip"></p>
           <span id="status" role="status"></span>
         </aside>
