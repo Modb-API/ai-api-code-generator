@@ -6,7 +6,7 @@
     <title>多语言 API 代码生成器 · API code generator | ModbAPI</title>
     <meta
       name="description"
-      content="生成 Python、Node.js、Go、PHP 调用代码，支持两种接口和自定义模型 ID。"
+      content="生成 Python、Node.js、Go、PHP 调用代码，按模型和协议校验三种文本接口。"
     />
     <link
       rel="canonical"
@@ -16,7 +16,7 @@
     <meta property="og:title" content="多语言 API 代码生成器" />
     <meta
       property="og:description"
-      content="生成 Python、Node.js、Go、PHP 调用代码，支持两种接口和自定义模型 ID。"
+      content="生成 Python、Node.js、Go、PHP 调用代码，按模型和协议校验三种文本接口。"
     />
     <meta
       property="og:url"
@@ -26,7 +26,7 @@
     <meta name="twitter:title" content="API code generator" />
     <meta
       name="twitter:description"
-      content="生成 Python、Node.js、Go、PHP 调用代码，支持两种接口和自定义模型 ID。"
+      content="生成 Python、Node.js、Go、PHP 调用代码，按模型和协议校验三种文本接口。"
     />
     <script type="application/ld+json">
       {
@@ -34,7 +34,7 @@
         "@type": "WebApplication",
         "name": "多语言 API 代码生成器",
         "alternateName": "API code generator",
-        "description": "生成 Python、Node.js、Go、PHP 调用代码，支持两种接口和自定义模型 ID。",
+        "description": "生成 Python、Node.js、Go、PHP 调用代码，按模型和协议校验三种文本接口。",
         "url": "https://kit.modbapi.com/ai-api-code-generator/",
         "inLanguage": "zh-CN",
         "applicationCategory": "DeveloperApplication",
@@ -43,12 +43,20 @@
       }
     </script>
     <link rel="stylesheet" href="style.css" />
+    <script defer src="models.js"></script>
     <script defer src="app.js"></script>
+    <meta name="referrer" content="no-referrer" />
+    <script
+      defer
+      src="links.js"
+      data-visit="ai-api-code-generator tool footer"
+    ></script>
   </head>
   <body>
     <main>
       <nav>
-        <a href="https://guide.modbapi.com/"
+        <a
+          href="https://guide.modbapi.com/?utm_source=kit&amp;utm_medium=referral&amp;utm_campaign=ai-api-code-generator&amp;utm_content=tool&amp;utm_term=footer"
           ><b>M</b> ModbAPI　/　工具 25</a
         ><a href="https://github.com/Modb-API/ai-api-code-generator"
           >GitHub ↗</a
@@ -58,7 +66,28 @@
         <small>API CODE GENERATOR</small>
         <h1>多语言 API 代码生成器</h1>
         <p>
-          生成 Python、Node.js、Go、PHP 调用代码，支持两种接口和自定义模型 ID。
+          生成 Python、Node.js、Go、PHP 调用代码，按模型和协议校验三种文本接口。
+        </p>
+        <p>
+          仅展示 2026-12-23 快照同时记录路径和协议的模型；未实际调用。<a
+            href="https://kit.modbapi.com/setup/?utm_source=kit&amp;utm_medium=referral&amp;utm_campaign=ai-api-code-generator&amp;utm_content=tool&amp;utm_term=footer"
+            >选择客户端</a
+          >
+          ·
+          <a
+            href="https://kit.modbapi.com/ai-coding-api-guide/?utm_source=kit&amp;utm_medium=referral&amp;utm_campaign=ai-api-code-generator&amp;utm_content=tool&amp;utm_term=footer"
+            >复制配置</a
+          >
+          ·
+          <a
+            href="https://kit.modbapi.com/ai-coding-api-guide/clients/claude-code/?utm_source=kit&amp;utm_medium=referral&amp;utm_campaign=ai-api-code-generator&amp;utm_content=tool&amp;utm_term=footer"
+            >Claude Code</a
+          >
+          ·
+          <a
+            href="https://kit.modbapi.com/ai-coding-api-guide/clients/codex-cli/?utm_source=kit&amp;utm_medium=referral&amp;utm_campaign=ai-api-code-generator&amp;utm_content=tool&amp;utm_term=footer"
+            >Codex CLI</a
+          >
         </p>
       </header>
       <section>
@@ -74,12 +103,15 @@
             >接口<select>
               <option>Chat Completions</option>
               <option>Responses</option>
+              <option>Messages</option>
             </select></label
+          ><label>模型 ID<select id="model" required></select></label
           ><label
-            >模型 ID<textarea rows="2" maxlength="20000" required>
-gpt-6.3-astra</textarea></label
-          ><label
-            >用户问题<textarea rows="2" maxlength="20000" required>
+            >用户问题（勿填敏感信息）<textarea
+              rows="2"
+              maxlength="20000"
+              required
+            >
 用一句话解释什么是缓存。</textarea>
           </label>
           <div class="actions"><button type="reset">恢复示例</button></div>
@@ -99,7 +131,8 @@ gpt-6.3-astra</textarea></label
           <h2>用示例核对结果</h2>
           <p>
             先选 Python 和 Chat Completions，检查 messages 字段。改用 Responses
-            后路径变为 /v1/responses，正文改为 input。
+            后路径变为 /v1/responses，正文改为 input。Messages 使用
+            /v1/messages，附带 max_tokens、x-api-key 及 anthropic-version。
           </p>
         </div>
         <div>
@@ -113,25 +146,30 @@ gpt-6.3-astra</textarea></label
       </article>
       <h2>配套工具与教程</h2>
       <div class="links">
-        <a href="https://guide.modbapi.com/">模型指南 ↗</a
+        <a
+          href="https://guide.modbapi.com/?utm_source=kit&amp;utm_medium=referral&amp;utm_campaign=ai-api-code-generator&amp;utm_content=tool&amp;utm_term=footer"
+          >模型指南 ↗</a
         ><a
-          href="https://guide.modbapi.com/guide-code-review.html"
+          href="https://guide.modbapi.com/guide-code-review.html?utm_source=kit&amp;utm_medium=referral&amp;utm_campaign=ai-api-code-generator&amp;utm_content=tool&amp;utm_term=footer"
           >Codex Auto Review 和 Kimi Code：如何验收审查意见？ ↗</a
         ><a
-          href="https://guide.modbapi.com/codex-auto-review.html"
+          href="https://guide.modbapi.com/codex-auto-review.html?utm_source=kit&amp;utm_medium=referral&amp;utm_campaign=ai-api-code-generator&amp;utm_content=tool&amp;utm_term=footer"
           >codex-auto-review ↗</a
-        ><a href="https://guide.modbapi.com/kimi-k2.7-code.html"
+        ><a
+          href="https://guide.modbapi.com/kimi-k2.7-code.html?utm_source=kit&amp;utm_medium=referral&amp;utm_campaign=ai-api-code-generator&amp;utm_content=tool&amp;utm_term=footer"
           >kimi-k2.7-code ↗</a
-        ><a href="https://kit.modbapi.com/ai-api-playground/"
+        ><a
+          href="https://kit.modbapi.com/ai-api-playground/?utm_source=kit&amp;utm_medium=referral&amp;utm_campaign=ai-api-code-generator&amp;utm_content=tool&amp;utm_term=footer"
           >API 请求组装台 ↗</a
-        ><a href="https://kit.modbapi.com/ai-api-error-guide/"
+        ><a
+          href="https://kit.modbapi.com/ai-api-error-guide/?utm_source=kit&amp;utm_medium=referral&amp;utm_campaign=ai-api-code-generator&amp;utm_content=tool&amp;utm_term=footer"
           >AI API 错误排查手册 ↗</a
         >
       </div>
       <footer>
         <span>仅生成示例，外部执行 API 请求可能计费。</span
         ><a
-          href="https://modbapi.com/zh/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=ai-api-code-generator&amp;utm_content=tool"
+          href="https://modbapi.com/zh/?utm_source=kit&amp;utm_medium=referral&amp;utm_campaign=ai-api-code-generator&amp;utm_content=tool&amp;utm_term=footer"
           >在 ModbAPI 核对模型和定价 ↗</a
         >
       </footer>

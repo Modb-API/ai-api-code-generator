@@ -194,3 +194,9 @@ footer {
     border-radius: 16px;
   }
 }
+
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid #dd8637; outline-offset: 4px; }
+main, label, article, aside, pre, a { overflow-wrap: anywhere; min-width: 0; }
+pre { white-space: pre-wrap; }
+nav, footer { flex-wrap: wrap; }

@@ -1,11 +1,18 @@
 # 多语言 API 代码生成器 / API code generator
 
-> 生成 Python、Node.js、Go、PHP 调用代码，支持两种接口和自定义模型 ID。
+> 生成 Python、Node.js、Go、PHP 调用代码，按目录约束支持三种接口。
 
 先选 Python 和 Chat Completions，检查 messages 字段。改用 Responses 后路径变为 /v1/responses，正文改为 input。
 
 Generate Python, Node.js, Go or PHP clients. Switch the endpoint to see how the request body changes. Examples read MODB_API_KEY from the environment.
 
-[Tool](https://kit.modbapi.com/ai-api-code-generator/) · [ModbAPI](https://modbapi.com/zh/?utm_source=github&utm_medium=referral&utm_campaign=ai-api-code-generator&utm_content=llms)
+[Tool](https://kit.modbapi.com/ai-api-code-generator/) · [ModbAPI](https://modbapi.com/zh/)
 
 [模型指南](https://guide.modbapi.com/) · [Codex Auto Review 和 Kimi Code：如何验收审查意见？](https://guide.modbapi.com/guide-code-review.html) · [codex-auto-review](https://guide.modbapi.com/codex-auto-review.html) · [kimi-k2.7-code](https://guide.modbapi.com/kimi-k2.7-code.html) · [API 请求组装台](https://kit.modbapi.com/ai-api-playground/) · [AI API 错误排查手册](https://kit.modbapi.com/ai-api-error-guide/)
+
+## Kit · 2026-12-23
+
+仅按公开目录交集生成 Chat Completions、Responses、Messages。四种语言均从环境读取密钥，未执行示例。
+
+
+Guide · 2026-12-23 · [models.json](https://guide.modbapi.com/models.json) · [capabilities.json](https://guide.modbapi.com/capabilities.json)
